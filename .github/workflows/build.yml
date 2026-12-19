@@ -26,9 +26,12 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Upgrade Gradle to 9.3.1
+      - name: Upgrade Gradle and Android plugin
         working-directory: project/Jarvis-1.0.2/android
-        run: sed -i 's/gradle-9.1.0-all.zip/gradle-9.3.1-all.zip/' gradle/wrapper/gradle-wrapper.properties
+        run: |
+          sed -i 's/gradle-9.1.0-all.zip/gradle-9.3.1-all.zip/' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/id("com.android.application") version "9.0.1"/id("com.android.application") version "9.1.1"/' settings.gradle.kts
+          grep -n "com.android.application" settings.gradle.kts
 
       - name: Get dependencies
         working-directory: project/Jarvis-1.0.2
