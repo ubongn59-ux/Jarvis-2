@@ -26,6 +26,10 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Upgrade Gradle to 9.3.1
+        working-directory: project/Jarvis-1.0.2/android
+        run: sed -i 's/gradle-9.1.0-all.zip/gradle-9.3.1-all.zip/' gradle/wrapper/gradle-wrapper.properties
+
       - name: Get dependencies
         working-directory: project/Jarvis-1.0.2
         run: flutter pub get
@@ -33,7 +37,7 @@ jobs:
       - name: Build APK
         working-directory: project/Jarvis-1.0.2
         run: |
-          for i in 1 2 3 4; do
+          for i in 1 2 3; do
             flutter build apk --release && exit 0
             echo "Attempt $i failed, waiting 60s before retrying..."
             sleep 60
